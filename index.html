@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>e-TO: Plataforma de Adherencia</title>
+    <title>e-TO: Plataforma de Gestión de Pacientes</title>
     <style>
-        /* Estilos generales */
+        /* Estilos generales (los mismos que el diseño vistoso) */
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
         h1 { text-align: center; color: #007bff; margin-bottom: 30px; }
         
-        /* Contenedor principal de la aplicación */
         .app-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* 2 columnas en pantalla grande */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        /* Estilo de las tarjetas (Módulos) */
         .module {
             background-color: white;
             padding: 25px;
@@ -27,12 +25,10 @@
             transition: transform 0.3s;
         }
 
-        .module:hover {
-            transform: translateY(-5px);
-        }
+        .module:hover { transform: translateY(-3px); }
 
         h2 { 
-            color: #007bff; /* Azul primario */
+            color: #007bff;
             margin-top: 0; 
             display: flex;
             align-items: center;
@@ -41,9 +37,17 @@
             margin-bottom: 15px;
             font-size: 1.5em;
         }
-        h2 i { margin-right: 10px; color: #28a745; /* Verde para iconos */ }
+        h2 i { margin-right: 10px; color: #28a745; }
 
-        /* Botones */
+        /* Estilos de Formularios y Botones */
+        input, select { 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            box-sizing: border-box; /* Incluye padding en el ancho total */
+        }
         button { 
             padding: 10px 18px; 
             cursor: pointer; 
@@ -51,92 +55,110 @@
             border-radius: 6px; 
             font-weight: bold;
             transition: background-color 0.3s;
-            margin-top: 10px;
+            margin-top: 5px;
             margin-right: 8px;
         }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+        .btn-secondary:hover { background-color: #5a6268; }
         
-        /* Botones del Paciente */
-        .paciente-registro button { 
-            background-color: #28a745; /* Verde */
-            color: white; 
+        /* Estilos específicos del Listado */
+        .listado-pacientes { margin-top: 15px; max-height: 400px; overflow-y: auto; }
+        .paciente-item { 
+            border-bottom: 1px dashed #eee; 
+            padding: 10px 0; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
         }
-        .paciente-registro button:hover { background-color: #218838; }
-
-        /* Botón de Reporte */
-        #modulo-reporte button {
-            background-color: #17a2b8; /* Cyan para reporte */
-            color: white;
-        }
-        #modulo-reporte button:hover { background-color: #138496; }
-
-        /* Estilo para el input de dificultad */
-        .dificultad-input label { display: block; margin-top: 15px; font-weight: bold; }
-        .dificultad-input input[type="range"] { width: 100%; margin-top: 5px; }
-        #dificultad-valor { font-weight: bold; color: #dc3545; }
-
-        /* Output del Reporte */
-        .reporte-output { 
-            background-color: #f0f8ff; /* Azul claro */
-            padding: 15px; 
-            border-radius: 8px; 
-            white-space: pre-wrap; 
-            font-size: 0.9em;
-            border-left: 5px solid #007bff;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .app-container {
-                grid-template-columns: 1fr; /* Una columna en móvil */
-            }
-        }
+        .paciente-item strong { color: #007bff; }
+        .nivel-bajo { color: #dc3545; font-weight: bold; } /* Rojo para bajo */
+        .nivel-medio { color: #ffc107; font-weight: bold; } /* Amarillo para medio */
+        .nivel-avanzado { color: #28a745; font-weight: bold; } /* Verde para avanzado */
+        
     </style>
 </head>
 <body>
 
-    <h1>e-TO: Plataforma de Seguimiento de Terapia Ocupacional</h1>
+    <h1>e-TO: Panel de Gestión del Terapeuta Ocupacional (TO)</h1>
     
     <div class="app-container">
 
-        <div class="module" id="modulo-to">
-            <h2><i class="fas fa-user-md"></i> Módulo del TO (Terapeuta Ocupacional)</h2>
-            <p><strong>Paciente Asignado:</strong> Teo (ID: P001)</p>
-            <h3>Recursos Asignados:</h3>
-            <ul>
-                <li><strong>Recurso 1 (Medicamento):</strong> Pastilla de la Mañana (Frecuencia: Diaria)</li>
-                <li><strong>Recurso 2 (Ejercicio):</strong> Ejercicio de Motricidad Fina (Frecuencia: Diaria)</li>
-            </ul>
-            <p style="font-style: italic;">(En una versión real, el TO usaría esta interfaz para dar de alta pacientes y configurar tareas con formularios).</p>
+        <div class="module" id="modulo-alta">
+            <h2><i class="fas fa-user-plus"></i> Alta de Nuevo Paciente</h2>
+            
+            <input type="text" id="nombre-paciente" placeholder="Nombre (ej: Carlos)" required>
+            <input type="text" id="apellido-paciente" placeholder="Apellido (ej: Lopez)" required>
+            
+            <label for="nivel-tecnologico">Nivel Tecnológico del Paciente:</label>
+            <select id="nivel-tecnologico" required>
+                <option value="BAJO">BAJO (Mínima interacción)</option>
+                <option value="MEDIO" selected>MEDIO (Interacción guiada)</option>
+                <option value="AVANZADO">AVANZADO (Uso independiente)</option>
+            </select>
+            
+            <button class="btn-primary" onclick="darDeAltaPaciente()">➕ Dar de Alta Paciente</button>
+            <p id="feedback-alta" style="margin-top: 10px; font-weight: bold;"></p>
+
+            <hr style="margin: 20px 0;">
+            <h3>Asignación de Recursos Predeterminados</h3>
+            <p>Simulación: Asignar al último paciente dado de alta.</p>
+            <button class="btn-secondary" onclick="simularAsignacion('Ejercicio de Motricidad Fina')">🤸 Asignar Ejercicio</button>
+            <button class="btn-secondary" onclick="simularAsignacion('Control de Presión (Diario)')">💊 Asignar Medicación</button>
+            <p id="feedback-asignacion" style="margin-top: 10px; font-weight: bold; color: #17a2b8;"></p>
         </div>
 
-        <div class="module" id="modulo-paciente">
-            <h2><i class="fas fa-user"></i> Módulo del Paciente (Teo)</h2>
-            <p>Registra el cumplimiento de tus tareas diarias. ¡Tu TO monitoriza tu avance!</p>
+        <div class="module" id="modulo-listado">
+            <h2><i class="fas fa-users"></i> Listado de Pacientes (TO)</h2>
             
-            <div class="dificultad-input">
-                <label for="dificultad-rango">¿Qué tan difícil o dolorosa fue la actividad hoy? (1=Fácil, 5=Muy Difícil)</label>
-                <input type="range" id="dificultad-rango" min="1" max="5" value="3" oninput="document.getElementById('dificultad-valor').textContent = this.value">
-                <p>Nivel Seleccionado: <span id="dificultad-valor">3</span> / 5</p>
-            </div>
-
-            <div class="paciente-registro">
-                <button onclick="registrarAdherencia('medicamento')">✅ Tomé el Medicamento</button>
-                <button onclick="registrarAdherencia('ejercicio')">🤸 Hice el Ejercicio</button>
-            </div>
+            <input type="text" id="buscador-pacientes" placeholder="Buscar por Apellido (ej: LOPEZ)" onkeyup="filtrarPacientes()">
             
-            <p id="registro-estado" style="margin-top: 20px; font-weight: bold; color: #007bff;">Esperando registro...</p>
+            <div class="listado-pacientes" id="listado-pacientes-output">
+                <p>Cargando pacientes...</p>
+            </div>
+            <p style="font-size: 0.9em; margin-top: 10px;">Mostrando <span id="contador-pacientes">0</span> pacientes de un total de <span id="total-pacientes">0</span>.</p>
         </div>
 
-        <div class="module" id="modulo-reporte" style="grid-column: span 2;">
-            <h2><i class="fas fa-chart-line"></i> Módulo 3: Reporte Estadístico (Para el TO)</h2>
-            <p>Monitorea la adherencia y el feedback de dificultad del paciente.</p>
-            <button onclick="generarReporte()">📊 Generar Reporte de Adherencia y Dificultad</button>
-            <pre class="reporte-output" id="reporte-output" style="margin-top: 15px;">Aún no se ha generado el reporte.</pre>
+        <div class="module" style="grid-column: span 2;">
+            <h2><i class="fas fa-chart-line"></i> Módulo de Reporte Estadístico</h2>
+            <p>Este módulo leerá los datos de adherencia (una vez que integremos Firebase) para el paciente seleccionado. Actualmente está deshabilitado.</p>
         </div>
     </div>
 
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
     <script>
         // --- CÓDIGO JAVASCRIPT ---
 
-        // Simulación de la "Base de Datos" (Ahora guarda dificultad)
-        let historialAdherencia
+        // Array para simular la base de datos de pacientes (Almacenamiento temporal)
+        let listaPacientes = [];
+
+        // Datos predeterminados (simularemos que estos ya están cargados)
+        const pacientesIniciales = [
+            { id: 'P001', nombre: 'CARLOS', apellido: 'GARCIA', nivel: 'MEDIO' },
+            { id: 'P002', nombre: 'JUANA', apellido: 'RODRIGUEZ', nivel: 'BAJO' },
+            { id: 'P003', nombre: 'MARTA', apellido: 'LOPEZ', nivel: 'AVANZADO' },
+            { id: 'P004', nombre: 'PEDRO', apellido: 'PEREZ', nivel: 'BAJO' },
+            { id: 'P005', nombre: 'TEO', apellido: 'GOMEZ', nivel: 'MEDIO' },
+            { id: 'P006', nombre: 'ANA', apellido: 'MARTINEZ', nivel: 'MEDIO' },
+            { id: 'P007', nombre: 'LUCAS', apellido: 'SANCHEZ', nivel: 'AVANZADO' },
+            { id: 'P008', nombre: 'SOFIA', apellido: 'TORRES', nivel: 'BAJO' },
+            { id: 'P009', nombre: 'FELIPE', apellido: 'RAMIREZ', nivel: 'AVANZADO' },
+            { id: 'P010', nombre: 'ELENA', apellido: 'FERNANDEZ', nivel: 'MEDIO' }
+        ];
+
+        // Función de inicialización
+        function initApp() {
+            listaPacientes = pacientesIniciales;
+            renderizarPacientes(listaPacientes); // Muestra la lista inicial
+            document.getElementById('total-pacientes').textContent = listaPacientes.length;
+        }
+
+        // Generador de ID simple
+        function generarID() {
+            const ultimoID = listaPacientes.length > 0 ? parseInt(listaPacientes[listaPacientes.length - 1].id.substring(1)) : 0;
+            return 'P' + String(ultimoID + 1).padStart(3, '0');
+        }
+        
+        // --- LÓGICA DE ALTA DE PACIENTE ---
+        function
